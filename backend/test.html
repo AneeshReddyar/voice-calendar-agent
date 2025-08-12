@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Google Calendar Authorization</title>
+</head>
+<body>
+    <h2>Paste Authorization Code</h2>
+    <input type="text" id="authCode" placeholder="Paste the code here" style="width: 500px;">
+    <br><br>
+    <button onclick="sendCode()">Authorize</button>
+    <div id="result"></div>
+
+    <script>
+        function sendCode() {
+            const code = document.getElementById('authCode').value;
+            
+            fetch('http://localhost:8080/auth/callback', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ code: code })
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('result').innerHTML = 
+                    '<p>Result: ' + JSON.stringify(data) + '</p>';
+                
+                if (data.success) {
+                    alert('Authorization successful! Restart your backend server.');
+                }
+            })
+            .catch(error => {
+                document.getElementById('result').innerHTML = 
+                    '<p style="color: red;">Error: ' + error + '</p>';
+            });
+        }
+    </script>
+</body>
+</html>
